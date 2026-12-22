@@ -17,26 +17,28 @@
     </dxo-file-manager-permissions>
   </dx-file-manager>
   <div id="request-panel">
-    <div class="request-info" *ngFor="let request of requests">
-      <div class="parameter-info">
-        <div class="parameter-name">Method:</div>
-        <div class="parameter-value dx-theme-accent-as-text-color">{{
-          request.method
-        }}</div>
+    @for (request of requests(); track request) {
+      <div class="request-info">
+        <div class="parameter-info">
+          <div class="parameter-name">Method:</div>
+          <div class="parameter-value dx-theme-accent-as-text-color">{{
+            request.method
+          }}</div>
+        </div>
+        <div class="parameter-info">
+          <div class="parameter-name">Url path:</div>
+          <div class="parameter-value dx-theme-accent-as-text-color">{{
+            request.urlPath
+          }}</div>
+        </div>
+        <div class="parameter-info">
+          <div class="parameter-name">Query string:</div>
+          <div class="parameter-value dx-theme-accent-as-text-color">{{
+            request.queryString
+          }}</div>
+        </div>
+        <br />
       </div>
-      <div class="parameter-info">
-        <div class="parameter-name">Url path:</div>
-        <div class="parameter-value dx-theme-accent-as-text-color">{{
-          request.urlPath
-        }}</div>
-      </div>
-      <div class="parameter-info">
-        <div class="parameter-name">Query string:</div>
-        <div class="parameter-value dx-theme-accent-as-text-color">{{
-          request.queryString
-        }}</div>
-      </div>
-      <br />
-    </div>
+    }
   </div>
 </div>

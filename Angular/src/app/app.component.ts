@@ -1,15 +1,14 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import CustomFileSystemProvider from 'devextreme/file_management/custom_provider';
 import { Service } from './services/app.service';
 import { DxFileManagerModule } from 'devextreme-angular/ui/file-manager';
-import { NgFor } from '@angular/common';
+
 
 @Component({
   selector: 'app-root',
-  imports: [DxFileManagerModule, NgFor],
+  imports: [DxFileManagerModule],
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss'],
-  changeDetection: ChangeDetectionStrategy.Eager,
   providers: [Service],
 })
 export class AppComponent {
@@ -17,18 +16,17 @@ export class AppComponent {
 
   fileSystemProvider!: CustomFileSystemProvider;
 
-  requests: any[];
+  requests = signal<any[]>([]);
 
   constructor(service: Service) {
     const endpointUrl = 'https://localhost:52366/api/AmazonS3';
     this.allowedFileExtensions = [];
 
-    this.requests = [];
     this.fileSystemProvider = service.getAmazonFileSystemProvider(endpointUrl, this.onRequestExecuted);
   }
 
   onRequestExecuted = ({ method, urlPath, queryString }: { method: string; urlPath: string; queryString: string }): void => {
     const request = { method, urlPath, queryString };
-    this.requests.unshift(request);
+    this.requests.update((requests) => [request, ...requests]);
   };
 }
