@@ -18,7 +18,7 @@ const onRequestExecuted = (
   const request = { method, urlPath, queryString };
   requests.value = [request, ...requests.value];
 };
-const endpointUrl = 'https://localhost:52366/api/AmazonS3';
+const endpointUrl = 'https://localhost:2498/api/AmazonS3';
 const allowedFileExtensions: string [] = [];
 
 const fileSystemProvider = getAmazonFileSystemProvider(endpointUrl, onRequestExecuted);

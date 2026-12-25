@@ -1,5 +1,5 @@
 $(() => {
-  baseUrl = 'https://localhost:52366/api/AmazonS3';
+  baseUrl = 'https://localhost:2498/api/AmazonS3';
   amazon = new AmazonFileSystem(baseUrl, onRequestExecuted);
 
   const provider = new DevExpress.fileManagement.CustomFileSystemProvider({
